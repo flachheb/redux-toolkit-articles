@@ -1,24 +1,28 @@
 import logo from './logo.svg';
 import './App.css';
+import ArticlesApp from './ArticlesApp';
+import CommentsApp from './CommentsApp';
+import { Link, Route, Routes } from 'react-router-dom';
+import Single from './Single';
+import SingleComments from './SingleComments';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <nav className='menu-principal'>
+        <ul>
+          <li><Link to="/posts" >Articles</Link></li>
+          <li><Link to="/comments" >Commentaires</Link></li>
+        </ul>
+      </nav>
+      <Routes>
+        <Route path="/" element={<ArticlesApp />} />
+        <Route path="/posts" element={<ArticlesApp />} />
+        <Route path="/comments" element={<CommentsApp />} />
+        <Route path="/single/:id" element={<Single />} />
+        <Route path="/single/comments/:id" element={<SingleComments />} />
+      </Routes>
+    </>
   );
 }
 
